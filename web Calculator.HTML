@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced Calculator</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+
+body{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(135deg,#141e30,#243b55);
+
+}
+
+
+
+.calculator{
+
+    width:95%;
+
+    max-width:430px;
+
+    background:#111827;
+
+    padding:18px;
+
+    border-radius:25px;
+
+    box-shadow:0 0 35px rgba(0,0,0,.7);
+
+}
+
+
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    color:white;
+
+    margin-bottom:12px;
+
+}
+
+
+.header h1{
+
+    font-size:24px;
+
+}
+
+
+
+.theme{
+
+    width:45px;
+
+    height:35px;
+
+    border:none;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    background:#00e5ff;
+
+}
+
+
+
+.history{
+
+    height:45px;
+
+    overflow:auto;
+
+    color:#aaa;
+
+    font-size:12px;
+
+    margin-bottom:8px;
+
+}
+
+
+
+.display{
+
+    height:65px;
+
+    background:#020617;
+
+    color:#00ff99;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    font-size:30px;
+
+    text-align:right;
+
+    overflow:hidden;
+
+    margin-bottom:12px;
+
+}
+
+
+
+.buttons{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:8px;
+
+}
+
+
+
+button{
+
+    height:45px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#1f2937;
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+
+button:hover{
+
+    transform:scale(1.05);
+
+    background:#374151;
+
+}
+
+
+
+.operator{
+
+    background:#f59e0b;
+
+}
+
+
+
+.operator:hover{
+
+    background:#d97706;
+
+}
+
+
+
+.equal{
+
+    background:#10b981;
+
+}
+
+
+
+.clear{
+
+    background:#ef4444;
+
+}
+
+
+
+.science{
+
+    background:#4f46e5;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="calculator">
+
+
+<div class="header">
+
+<h1>🧮 Calculator</h1>
+
+<button class="theme" onclick="changeTheme()">🌙</button>
+
+</div>
+
+
+
+<div class="history" id="history"></div>
+
+
+
+<div class="display" id="display">
+0
+</div>
+
+
+
+<div class="buttons">
+
+
+<button class="clear" onclick="clearScreen()">AC</button>
+
+<button onclick="backspace()">⌫</button>
+
+<button onclick="add('(')">(</button>
+
+<button onclick="add(')')">)</button>
+
+<button class="operator" onclick="add('/')">÷</button>
+
+
+<button class="science" onclick="scientific('sin')">sin</button>
+
+<button class="science" onclick="scientific('cos')">cos</button>
+
+<button class="science" onclick="scientific('tan')">tan</button>
+
+<button class="science" onclick="scientific('log')">log</button>
+
+<button class="science" onclick="root()">√</button>
+
+
+<button onclick="add('7')">7</button>
+
+<button onclick="add('8')">8</button>
+
+<button onclick="add('9')">9</button>
+
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="square()">x²</button>
+
+
+<button onclick="add('4')">4</button>
+
+<button onclick="add('5')">5</button>
+
+<button onclick="add('6')">6</button>
+
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('%')">%</button>
+
+
+<button onclick="add('1')">1</button>
+
+<button onclick="add('2')">2</button>
+
+<button onclick="add('3')">3</button>
+
+<button class="operator" onclick="add('+')">+</button>
+
+<button onclick="add('.')">.</button>
+
+
+<button onclick="add('0')">0</button>
+
+<button onclick="add('00')">00</button>
+
+<button onclick="add('π')">π</button>
+
+<button class="equal" onclick="calculate()" style="grid-column:span 2">
+
+=
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+const display=document.getElementById("display");
+
+const history=document.getElementById("history");
+
+
+
+function add(value){
+
+
+if(display.innerText==="0"){
+
+display.innerText=value;
+
+}
+
+else{
+
+display.innerText+=value;
+
+}
+
+}
+
+
+
+
+function clearScreen(){
+
+display.innerText="0";
+
+}
+
+
+
+function backspace(){
+
+display.innerText=
+
+display.innerText.slice(0,-1)||"0";
+
+}
+
+
+
+
+function calculate(){
+
+
+try{
+
+
+let exp=display.innerText.replace("π",Math.PI);
+
+
+let ans=eval(exp);
+
+
+
+history.innerHTML +=
+
+`<div>${display.innerText} = ${ans}</div>`;
+
+
+display.innerText=ans;
+
+
+}
+
+catch{
+
+display.innerText="Error";
+
+}
+
+
+}
+
+
+
+
+
+function root(){
+
+
+try{
+
+display.innerText=
+
+Math.sqrt(eval(display.innerText));
+
+
+}
+
+catch{
+
+display.innerText="Error";
+
+}
+
+}
+
+
+
+
+function square(){
+
+
+try{
+
+display.innerText=
+
+Math.pow(eval(display.innerText),2);
+
+
+}
+
+catch{
+
+display.innerText="Error";
+
+}
+
+
+}
+
+
+
+
+function scientific(type){
+
+
+try{
+
+
+let num=eval(display.innerText);
+
+let result;
+
+
+if(type==="sin")
+result=Math.sin(num);
+
+
+if(type==="cos")
+result=Math.cos(num);
+
+
+if(type==="tan")
+result=Math.tan(num);
+
+
+if(type==="log")
+result=Math.log10(num);
+
+
+
+display.innerText=result;
+
+
+}
+
+catch{
+
+display.innerText="Error";
+
+}
+
+
+}
+
+
+
+
+
+function changeTheme(){
+
+document.body.style.background=
+
+"linear-gradient(135deg,#000428,#004e92)";
+
+}
+
+
+
+document.addEventListener("keydown",function(e){
+
+
+if(
+(e.key>="0"&&e.key<="9")||
+["+","-","*","/","."].includes(e.key)
+){
+
+add(e.key);
+
+}
+
+
+if(e.key==="Enter")
+calculate();
+
+
+if(e.key==="Backspace")
+backspace();
+
+
+if(e.key==="Escape")
+clearScreen();
+
+
+});
+
+
+</script>
+
+
+</body>
+</html>
